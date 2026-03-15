@@ -24,3 +24,33 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* 去掉所有可交互元素的点击高亮、focus 轮廓、active 蒙层 */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+button, [role="button"], div[onClick], div[onPointerDown] {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  user-select: none;
+}
+button:focus-visible {
+  outline: none;
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field-animate {
+  opacity: 0;
+  animation: slideUpFade 0.5s ease forwards;
+}
