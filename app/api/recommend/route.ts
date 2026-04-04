@@ -1,6 +1,8 @@
 import OpenAI from "openai";
 import { NextRequest, NextResponse } from "next/server";
 
+export const maxDuration = 60; // Vercel 最大函数超时（Pro: 300s，Hobby: 60s）
+
 const client = new OpenAI({
   apiKey: process.env.DEEPSEEK_API_KEY,
   baseURL: "https://api.deepseek.com",
