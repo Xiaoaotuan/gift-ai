@@ -21,21 +21,21 @@ type BodyPos = { x: number; y: number; angle: number };
 
 const SHAPE_SUB_OPTIONS: Array<Array<{ label: string; value: string }>> = [
   // 0 送礼对象
-  [{ label:"朋友",value:"朋友"},{ label:"父母",value:"父母"},{ label:"恋人",value:"恋人"},{ label:"同事",value:"同事"},{ label:"兄弟姐妹",value:"兄弟姐妹"}],
+  [{ label:"朋友",value:"朋友"},{ label:"父母",value:"父母"},{ label:"恋人",value:"恋人"},{ label:"同事",value:"同事"},{ label:"兄弟姐妹",value:"兄弟姐妹"},{ label:"自定义",value:"__custom__"},{ label:"跳过",value:""}],
   // 1 性别
-  [{ label:"男",value:"男"},{ label:"女",value:"女"},{ label:"不透露",value:""}],
+  [{ label:"男",value:"男"},{ label:"女",value:"女"},{ label:"不透露",value:""},{ label:"自定义",value:"__custom__"}],
   // 2 预算范围
-  [{ label:"¥100以内",value:"100元以内"},{ label:"¥100-300",value:"100-300元"},{ label:"¥300-500",value:"300-500元"},{ label:"¥500-1000",value:"500-1000元"},{ label:"¥1000-2000",value:"1000-2000元"},{ label:"¥2000+",value:"2000元以上"}],
+  [{ label:"¥100以内",value:"100元以内"},{ label:"¥100-300",value:"100-300元"},{ label:"¥300-500",value:"300-500元"},{ label:"¥500-1000",value:"500-1000元"},{ label:"¥1000-2000",value:"1000-2000元"},{ label:"¥2000+",value:"2000元以上"},{ label:"自定义",value:"__custom__"}],
   // 3 兴趣爱好
   [{ label:"运动健身",value:"运动健身"},{ label:"读书学习",value:"读书学习"},{ label:"旅行摄影",value:"旅行摄影"},{ label:"游戏电竞",value:"游戏电竞"},{ label:"音乐艺术",value:"音乐艺术"},{ label:"美食烹饪",value:"美食烹饪"},{ label:"电影追剧",value:"电影追剧"},{ label:"手工DIY",value:"手工DIY"},{ label:"自定义",value:"__custom__"},{ label:"跳过",value:""}],
   // 4 送礼场景
-  [{ label:"生日",value:"生日"},{ label:"节日",value:"节日（春节/中秋等）"},{ label:"情人节",value:"情人节"},{ label:"毕业纪念",value:"毕业纪念"},{ label:"感谢答谢",value:"感谢答谢"},{ label:"日常惊喜",value:"日常惊喜"}],
+  [{ label:"生日",value:"生日"},{ label:"节日",value:"节日（春节/中秋等）"},{ label:"情人节",value:"情人节"},{ label:"毕业纪念",value:"毕业纪念"},{ label:"感谢答谢",value:"感谢答谢"},{ label:"日常惊喜",value:"日常惊喜"},{ label:"自定义",value:"__custom__"},{ label:"跳过",value:""}],
   // 5 礼物风格
-  [{ label:"搞怪沙雕",value:"搞怪沙雕"},{ label:"小众高级",value:"小众高级"},{ label:"实用主义",value:"实用主义"},{ label:"浪漫温馨",value:"浪漫温馨"},{ label:"科技感",value:"科技感"},{ label:"文艺清新",value:"文艺清新"},{ label:"萌系可爱",value:"萌系可爱"},{ label:"仪式感",value:"仪式感满满"},{ label:"跳过",value:""}],
+  [{ label:"搞怪沙雕",value:"搞怪沙雕"},{ label:"小众高级",value:"小众高级"},{ label:"实用主义",value:"实用主义"},{ label:"浪漫温馨",value:"浪漫温馨"},{ label:"科技感",value:"科技感"},{ label:"文艺清新",value:"文艺清新"},{ label:"萌系可爱",value:"萌系可爱"},{ label:"仪式感",value:"仪式感满满"},{ label:"自定义",value:"__custom__"},{ label:"跳过",value:""}],
   // 6 MBTI
-  [{ label:"INTJ",value:"INTJ"},{ label:"INTP",value:"INTP"},{ label:"ENTJ",value:"ENTJ"},{ label:"ENTP",value:"ENTP"},{ label:"INFJ",value:"INFJ"},{ label:"INFP",value:"INFP"},{ label:"ENFJ",value:"ENFJ"},{ label:"ENFP",value:"ENFP"},{ label:"ISTJ",value:"ISTJ"},{ label:"ISFJ",value:"ISFJ"},{ label:"ESTJ",value:"ESTJ"},{ label:"ESFJ",value:"ESFJ"},{ label:"ISTP",value:"ISTP"},{ label:"ISFP",value:"ISFP"},{ label:"ESTP",value:"ESTP"},{ label:"ESFP",value:"ESFP"},{ label:"跳过",value:""}],
+  [{ label:"INTJ",value:"INTJ"},{ label:"INTP",value:"INTP"},{ label:"ENTJ",value:"ENTJ"},{ label:"ENTP",value:"ENTP"},{ label:"INFJ",value:"INFJ"},{ label:"INFP",value:"INFP"},{ label:"ENFJ",value:"ENFJ"},{ label:"ENFP",value:"ENFP"},{ label:"ISTJ",value:"ISTJ"},{ label:"ISFJ",value:"ISFJ"},{ label:"ESTJ",value:"ESTJ"},{ label:"ESFJ",value:"ESFJ"},{ label:"ISTP",value:"ISTP"},{ label:"ISFP",value:"ISFP"},{ label:"ESTP",value:"ESTP"},{ label:"ESFP",value:"ESFP"},{ label:"自定义",value:"__custom__"},{ label:"跳过",value:""}],
   // 7 星座
-  [{ label:"白羊",value:"白羊座"},{ label:"金牛",value:"金牛座"},{ label:"双子",value:"双子座"},{ label:"巨蟹",value:"巨蟹座"},{ label:"狮子",value:"狮子座"},{ label:"处女",value:"处女座"},{ label:"天秤",value:"天秤座"},{ label:"天蝎",value:"天蝎座"},{ label:"射手",value:"射手座"},{ label:"摩羯",value:"摩羯座"},{ label:"水瓶",value:"水瓶座"},{ label:"双鱼",value:"双鱼座"},{ label:"跳过",value:""}],
+  [{ label:"白羊",value:"白羊座"},{ label:"金牛",value:"金牛座"},{ label:"双子",value:"双子座"},{ label:"巨蟹",value:"巨蟹座"},{ label:"狮子",value:"狮子座"},{ label:"处女",value:"处女座"},{ label:"天秤",value:"天秤座"},{ label:"天蝎",value:"天蝎座"},{ label:"射手",value:"射手座"},{ label:"摩羯",value:"摩羯座"},{ label:"水瓶",value:"水瓶座"},{ label:"双鱼",value:"双鱼座"},{ label:"自定义",value:"__custom__"},{ label:"跳过",value:""}],
 ];
 
 const SHAPE_FIELD_KEYS = ["target","gender","budget","interests","occasion","style","mbti","zodiac"] as const;
@@ -579,6 +579,24 @@ export default function Home() {
   const [expandedOrigin, setExpandedOrigin] = useState({ x: 195, y: 422 });
   const [shapeSelections, setShapeSelections] = useState<string[]>(Array(8).fill(""));
 
+  // ── 多模态 & 多轮对话状态 ─────────────────────────────────
+  const [uploadedImage, setUploadedImage] = useState<string>("");      // base64
+  const [imagePreview, setImagePreview]   = useState<string>("");      // object URL
+  const imageInputRef = useRef<HTMLInputElement>(null);
+
+  const [voiceActive, setVoiceActive]           = useState(false);     // 表单语音录制中
+  const [voiceTranscript, setVoiceTranscript]   = useState("");        // 实时转录
+  const voiceTranscriptRef = useRef("");                               // ref 供 onend 读取
+  const [refineInput, setRefineInput]           = useState("");        // 结果页精炼输入
+  const [refineVoiceActive, setRefineVoiceActive] = useState(false);   // 结果页语音录制中
+
+  // 多轮对话记忆：记录推荐历史、用户否定和积累约束
+  const [conversationHistory, setConversationHistory] = useState<{
+    recommendations: string[];
+    rejections: Array<{ name: string; reason: string }>;
+    constraints: string[];
+  }>({ recommendations: [], rejections: [], constraints: [] });
+
   useEffect(() => {
     const el = resultsRef.current;
     if (!el) return;
@@ -662,16 +680,161 @@ export default function Home() {
     setExpandedIdx(null);
   }, [expandedIdx]);
 
-  const fetchGifts = useCallback(async (exclude: string[]) => {
+  const fetchGifts = useCallback(async (exclude: string[], feedback?: string) => {
     const styleValue = [...selectedStyles, customStyle].filter(Boolean).join("、");
+    const body: Record<string, any> = { ...form, style: styleValue, exclude };
+    if (uploadedImage) body.imageBase64 = uploadedImage;
+    if (feedback)      body.feedback    = feedback;
+    if (conversationHistory.recommendations.length > 0) body.history = conversationHistory;
+
     const res = await fetch("/api/recommend", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...form, style: styleValue, exclude }),
+      body: JSON.stringify(body),
     });
     const data = await res.json();
+
+    // 更新多轮记忆：追加本次推荐名 + 新提取的约束
+    if (data.gifts?.length) {
+      setConversationHistory(prev => ({
+        ...prev,
+        recommendations: [...prev.recommendations, ...data.gifts.map((g: any) => g.name)],
+        constraints: [...prev.constraints, ...(data.newConstraints || [])],
+      }));
+    }
+
     return data.gifts as any[];
-  }, [form, selectedStyles, customStyle]);
+  }, [form, selectedStyles, customStyle, uploadedImage, conversationHistory]);
+
+  // ── 图片上传：压缩到 512px 后转 base64 ─────────────────────
+  const handleImageUpload = useCallback((file: File) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      const MAX = 512;
+      const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+      const w = Math.round(img.width  * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d")!.drawImage(img, 0, 0, w, h);
+      const b64 = canvas.toDataURL("image/jpeg", 0.82).replace(/^data:image\/jpeg;base64,/, "");
+      setUploadedImage(b64);
+      setImagePreview(objectUrl);
+    };
+    img.src = objectUrl;
+  }, []);
+
+  // ── 表单页语音输入：录音 → 提取画像 → 自动填充表单 ─────────
+  const startVoiceInput = useCallback(() => {
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) { alert("请使用 Chrome 或 Edge 浏览器以支持语音输入"); return; }
+    const recognition = new SR();
+    recognition.lang = "zh-CN";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    setVoiceActive(true);
+    setVoiceTranscript("");
+
+    recognition.onresult = (e: any) => {
+      const text = Array.from(e.results as any[])
+        .map((r: any) => r[0].transcript).join("");
+      setVoiceTranscript(text);
+      voiceTranscriptRef.current = text;
+    };
+
+    recognition.onend = async () => {
+      setVoiceActive(false);
+      const finalText = voiceTranscriptRef.current;
+      if (!finalText.trim()) return;
+
+      // 调用 extract-profile 接口提取结构化字段
+      try {
+        const res = await fetch("/api/extract-profile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ transcript: finalText }),
+        });
+        const { profile } = await res.json();
+
+        // 自动填充表单（只覆盖非空字段）
+        setForm(prev => ({
+          target:    profile.target    || prev.target,
+          gender:    profile.gender    || prev.gender,
+          budget:    profile.budget    || prev.budget,
+          interests: profile.interests || prev.interests,
+          occasion:  profile.occasion  || prev.occasion,
+          mbti:      profile.mbti      || prev.mbti,
+          zodiac:    profile.zodiac    || prev.zodiac,
+        }));
+        if (profile.style) setSelectedStyles([profile.style]);
+
+        // 同步更新形状选中状态
+        const keys = ["target","gender","budget","interests","occasion","style","mbti","zodiac"];
+        setShapeSelections(prev => {
+          const next = [...prev];
+          keys.forEach((k, i) => {
+            const val = k === "style" ? profile.style : (profile as any)[k];
+            if (val) next[i] = val;
+          });
+          return next;
+        });
+      } catch { /* 静默失败，保留已有表单值 */ }
+    };
+
+    recognition.onerror = () => setVoiceActive(false);
+    recognition.start();
+  }, []);
+
+  // ── 结果页语音精炼 ────────────────────────────────────────────
+  const startRefineVoice = useCallback(() => {
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) { alert("请使用 Chrome 或 Edge 浏览器"); return; }
+    const recognition = new SR();
+    recognition.lang = "zh-CN";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    setRefineVoiceActive(true);
+    recognition.onresult = (e: any) => {
+      const text = Array.from(e.results as any[]).map((r: any) => r[0].transcript).join("");
+      setRefineInput(text);
+    };
+    recognition.onend = () => setRefineVoiceActive(false);
+    recognition.onerror = () => setRefineVoiceActive(false);
+    recognition.start();
+  }, []);
+
+  // ── 结果精炼：带 feedback 重新生成 ────────────────────────────
+  const handleRefine = useCallback(async (feedback: string) => {
+    if (!feedback.trim()) return;
+    setRefineInput("");
+    setLoading(true);
+    setHasMore(false);
+    setGifts([]);
+    setProgress(0);
+    setPhase("loading");
+
+    const timer = setInterval(() => {
+      setProgress(prev => prev >= 88 ? prev : Math.min(prev + Math.random() * 10 + 3, 88));
+    }, 280);
+
+    try {
+      const newGifts = await fetchGifts(gifts.map(g => g.name), feedback);
+      clearInterval(timer);
+      setProgress(100);
+      setTimeout(() => {
+        setGifts(newGifts);
+        setPhase("results");
+        setHasMore(true);
+        setLoading(false);
+      }, 800);
+    } catch {
+      clearInterval(timer);
+      setPhase("results");
+      setLoading(false);
+    }
+  }, [fetchGifts, gifts]);
 
   const handleSubmit = async () => {
     if (!form.target || !form.budget || !form.occasion) {
@@ -1056,34 +1219,129 @@ export default function Home() {
         />
       )}
 
-      {/* 提交按钮（必填项完成后显示） */}
+      {/* 表单页底部操作区：语音 + 图片 + 提交 */}
       {phase === "form" && physicsSettled && (
         <div style={{
           position: "fixed", bottom: "24px", left: "50%",
           transform: "translateX(-50%)", zIndex: 35,
-          opacity: (form.target && form.budget && form.occasion) ? 1 : 0.35,
-          transition: "opacity 0.4s ease",
-          pointerEvents: (form.target && form.budget && form.occasion) ? "auto" : "none",
+          display: "flex", flexDirection: "column", alignItems: "center", gap: "12px",
         }}>
-          <button
-            onClick={handleSubmit}
-            disabled={loading}
-            style={{
-              backgroundColor: "#1a1a1a",
-              color: "white",
-              border: "none",
-              borderRadius: "999px",
-              padding: "15px 44px",
-              fontSize: "1.05rem",
-              fontWeight: "800",
-              cursor: "pointer",
-              boxShadow: "0 4px 24px rgba(0,0,0,0.35)",
-              fontFamily: "Arial, sans-serif",
-              letterSpacing: "0.05em",
-            }}
-          >
-            {loading ? "AI 思考中…" : "🎁 帮我选礼物"}
-          </button>
+          {/* 语音转录提示条 */}
+          {(voiceActive || voiceTranscript) && (
+            <div style={{
+              background: "rgba(255,255,255,0.95)",
+              borderRadius: "16px",
+              padding: "10px 18px",
+              maxWidth: "320px",
+              fontSize: "0.85rem",
+              color: "#333",
+              boxShadow: "0 2px 12px rgba(0,0,0,0.12)",
+              textAlign: "center",
+              display: "flex", alignItems: "center", gap: "8px",
+            }}>
+              {voiceActive && (
+                <span style={{
+                  width: "8px", height: "8px", borderRadius: "50%",
+                  background: "#e53e3e", display: "inline-block",
+                  animation: "blink 0.8s step-end infinite", flexShrink: 0,
+                }} />
+              )}
+              <span style={{ color: voiceActive ? "#e53e3e" : "#555" }}>
+                {voiceActive ? "正在听…" : voiceTranscript}
+              </span>
+            </div>
+          )}
+
+          {/* 图片预览 */}
+          {imagePreview && (
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <img
+                src={imagePreview}
+                alt="参考图"
+                style={{
+                  width: "40px", height: "40px", borderRadius: "10px",
+                  objectFit: "cover", border: "2px solid rgba(0,0,0,0.15)",
+                }}
+              />
+              <span style={{ fontSize: "0.78rem", color: "#666" }}>参考图已上传</span>
+              <button
+                onClick={() => { setUploadedImage(""); setImagePreview(""); }}
+                style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.85rem", color: "#999" }}
+              >×</button>
+            </div>
+          )}
+
+          {/* 主操作行 */}
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            {/* 语音输入按钮 */}
+            <button
+              onClick={startVoiceInput}
+              disabled={voiceActive}
+              style={{
+                width: "48px", height: "48px", borderRadius: "50%",
+                backgroundColor: voiceActive ? "#e53e3e" : "rgba(255,255,255,0.9)",
+                border: voiceActive ? "2px solid #e53e3e" : "2px solid rgba(0,0,0,0.12)",
+                cursor: voiceActive ? "default" : "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: "1.2rem",
+                boxShadow: "0 2px 12px rgba(0,0,0,0.15)",
+                transition: "all 0.2s",
+                flexShrink: 0,
+              }}
+              title="语音输入"
+            >
+              {voiceActive ? "⏺" : "🎤"}
+            </button>
+
+            {/* 主提交按钮 */}
+            <button
+              onClick={handleSubmit}
+              disabled={loading || !(form.target && form.budget && form.occasion)}
+              style={{
+                backgroundColor: "#1a1a1a",
+                color: "white",
+                border: "none",
+                borderRadius: "999px",
+                padding: "15px 44px",
+                fontSize: "1.05rem",
+                fontWeight: "800",
+                cursor: (form.target && form.budget && form.occasion) ? "pointer" : "default",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.35)",
+                fontFamily: "Arial, sans-serif",
+                letterSpacing: "0.05em",
+                opacity: (form.target && form.budget && form.occasion) ? 1 : 0.35,
+                transition: "opacity 0.4s ease",
+              }}
+            >
+              {loading ? "AI 思考中…" : "🎁 帮我选礼物"}
+            </button>
+
+            {/* 图片上传按钮 */}
+            <button
+              onClick={() => imageInputRef.current?.click()}
+              style={{
+                width: "48px", height: "48px", borderRadius: "50%",
+                backgroundColor: imagePreview ? "rgba(155,175,136,0.9)" : "rgba(255,255,255,0.9)",
+                border: imagePreview ? "2px solid #9CAF88" : "2px solid rgba(0,0,0,0.12)",
+                cursor: "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: "1.2rem",
+                boxShadow: "0 2px 12px rgba(0,0,0,0.15)",
+                transition: "all 0.2s",
+                flexShrink: 0,
+              }}
+              title="上传参考图"
+            >
+              🖼️
+            </button>
+            <input
+              ref={imageInputRef}
+              type="file"
+              accept="image/*"
+              style={{ display: "none" }}
+              onChange={e => { const f = e.target.files?.[0]; if (f) handleImageUpload(f); }}
+            />
+          </div>
         </div>
       )}
 
@@ -1158,6 +1416,10 @@ export default function Home() {
                   setForm({ target: "", gender: "", budget: "", interests: "", occasion: "", mbti: "", zodiac: "" });
                   setSelectedStyles([]);
                   setCustomStyle("");
+                  setUploadedImage("");
+                  setImagePreview("");
+                  setVoiceTranscript("");
+                  setConversationHistory({ recommendations: [], rejections: [], constraints: [] });
                 }}
                 style={{
                   position: "absolute",
@@ -1192,28 +1454,18 @@ export default function Home() {
                 <div key={i}>
                   <div style={{ display: "flex", flexDirection: "column" }}>
 
-                    {/* 四宫格图片 + 中心标题 */}
+                    {/* 单张图片 + 中心标题 */}
                     <div style={{ position: "relative", borderRadius: "20px", overflow: "hidden", aspectRatio: "1" }}>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", width: "100%", height: "100%" }}>
-                        {[0, 1, 2, 3].map(j => {
-                          const url = gift.images?.[j];
-                          return url ? (
-                            <img
-                              key={j}
-                              src={url}
-                              alt=""
-                              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                            />
-                          ) : (
-                            <div
-                              key={j}
-                              style={{
-                                width: "100%", height: "100%",
-                                background: `hsl(${(i * 60 + j * 30) % 360}, 30%, 82%)`,
-                              }}
-                            />
-                          );
-                        })}
+                      <div style={{ width: "100%", height: "100%" }}>
+                        {gift.images?.[0] ? (
+                          <img
+                            src={gift.images[0]}
+                            alt=""
+                            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                          />
+                        ) : (
+                          <div style={{ width: "100%", height: "100%", background: `hsl(${(i * 60) % 360}, 30%, 82%)` }} />
+                        )}
                       </div>
                       {/* 中心暗遮罩 */}
                       <div style={{
@@ -1306,6 +1558,69 @@ export default function Home() {
               )}
               <div ref={bottomRef} className="h-4" />
             </div>
+          </div>
+        </div>
+
+        {/* 精炼输入栏 — 悬浮在结果页底部 */}
+        <div style={{
+          position: "absolute", bottom: 0, left: 0, right: 0,
+          padding: "12px 16px 20px",
+          background: "linear-gradient(to top, rgba(250,247,238,1) 60%, rgba(250,247,238,0))",
+          zIndex: 45,
+        }}>
+          <div style={{
+            display: "flex", alignItems: "center", gap: "8px",
+            background: "white",
+            borderRadius: "999px",
+            padding: "8px 8px 8px 18px",
+            boxShadow: "0 4px 20px rgba(0,0,0,0.10)",
+            border: "1.5px solid rgba(0,0,0,0.07)",
+          }}>
+            {/* 语音按钮 */}
+            <button
+              onClick={startRefineVoice}
+              disabled={refineVoiceActive}
+              style={{
+                width: "36px", height: "36px", borderRadius: "50%", flexShrink: 0,
+                backgroundColor: refineVoiceActive ? "#e53e3e" : "transparent",
+                border: "none", cursor: "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: "1.1rem", transition: "background 0.2s",
+              }}
+            >
+              {refineVoiceActive ? "⏺" : "🎤"}
+            </button>
+
+            {/* 文字输入 */}
+            <input
+              value={refineInput}
+              onChange={e => setRefineInput(e.target.value)}
+              onKeyDown={e => e.key === "Enter" && handleRefine(refineInput)}
+              placeholder="告诉我哪里不满意，重新推荐…"
+              style={{
+                flex: 1,
+                border: "none", outline: "none",
+                fontSize: "0.9rem", color: "#333",
+                background: "transparent",
+                fontFamily: "Arial, sans-serif",
+              }}
+            />
+
+            {/* 发送按钮 */}
+            <button
+              onClick={() => handleRefine(refineInput)}
+              disabled={!refineInput.trim()}
+              style={{
+                width: "36px", height: "36px", borderRadius: "50%", flexShrink: 0,
+                backgroundColor: refineInput.trim() ? "#1a1a1a" : "#e0e0e0",
+                border: "none", cursor: refineInput.trim() ? "pointer" : "default",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: "0.9rem", color: "white",
+                transition: "background 0.2s",
+              }}
+            >
+              →
+            </button>
           </div>
         </div>
       </div>}
